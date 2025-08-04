@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Faux Profils</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .countdown {
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl font-bold">Générateur de Faux Profils</h1>
+            <p class="mt-2 opacity-90">Créez des identités fictives pour vos besoins de test</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <!-- Auth Section -->
+        <div id="authSection" class="max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden p-6">
+            <div class="flex justify-center mb-6">
+                <button id="showLogin" class="px-4 py-2 font-medium rounded-l-lg bg-indigo-600 text-white">Se connecter</button>
+                <button id="showRegister" class="px-4 py-2 font-medium rounded-r-lg bg-gray-200 text-gray-700">Créer un compte</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label for="loginEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" id="loginEmail" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="loginPassword" class="block text-sm font-medium text-gray-700">Mot de passe</label>
+                    <input type="password" id="loginPassword" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Se connecter
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="hidden space-y-4">
+                <div>
+                    <label for="registerEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" id="registerEmail" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="registerPassword" class="block text-sm font-medium text-gray-700">Mot de passe</label>
+                    <input type="password" id="registerPassword" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="registerCountry" class="block text-sm font-medium text-gray-700">Pays</label>
+                    <select id="registerCountry" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        <!-- Countries will be populated by JS -->
+                    </select>
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Créer un compte
+                </button>
+            </form>
+        </div>
+
+        <!-- Verification Section -->
+        <div id="verificationSection" class="hidden max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden p-6 mt-6 text-center">
+            <div class="text-5xl mb-4 text-indigo-600">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <h2 class="text-xl font-semibold mb-2">Vérification du compte</h2>
+            <p class="text-gray-600 mb-4">Nous avons envoyé un code de vérification à votre adresse email. Veuillez le saisir ci-dessous.</p>
+            <div class="flex justify-center space-x-2 mb-6">
+                <input type="text" maxlength="1" class="w-12 h-12 text-center text-xl border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" pattern="[0-9]">
+                <input type="text" maxlength="1" class="w-12 h-12 text-center text-xl border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" pattern="[0-9]">
+                <input type="text" maxlength="1" class="w-12 h-12 text-center text-xl border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" pattern="[0-9]">
+                <input type="text" maxlength="1" class="w-12 h-12 text-center text-xl border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" pattern="[0-9]">
+                <input type="text" maxlength="1" class="w-12 h-12 text-center text-xl border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" pattern="[0-9]">
+                <input type="text" maxlength="1" class="w-12 h-12 text-center text-xl border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" pattern="[0-9]">
+            </div>
+            <button id="verifyBtn" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Vérifier
+            </button>
+            <p class="text-gray-500 text-sm mt-4">Vous n'avez pas reçu de code? <button id="resendCode" class="text-indigo-600 hover:underline">Renvoyer</button></p>
+        </div>
+
+        <!-- Profile Generator Section -->
+        <div id="profileSection" class="hidden max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden p-6 mt-6">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-800">Générateur de Profil</h2>
+                <p class="text-gray-600 mt-2">Cliquez sur le bouton pour générer un nouveau profil aléatoire</p>
+            </div>
+
+            <div class="flex justify-center mb-8">
+                <button id="generateBtn" class="px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300 flex items-center">
+                    <i class="fas fa-dice mr-2"></i>  🎲 Générer un faux profil
+                </button>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div id="countdownTimer" class="hidden bg-yellow-100 border-l-4 border-yellow-500 p-4 mb-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 text-yellow-500">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-yellow-700">
+                            Temps restant: <span id="countdown" class="font-bold countdown">10:00</span>
+                            <br>Votre session expirera automatiquement après ce délai.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generated Profile -->
+            <div id="profileDisplay" class="hidden fade-in">
+                <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                    <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                        <div class="flex-shrink-0">
+                            <img id="profileAvatar" src="" alt="Avatar" class="w-32 h-32 rounded-full object-cover border-4 border-indigo-100">
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-2xl font-bold text-gray-800"><span id="profileFirstName"></span> <span id="profileLastName"></span></h3>
+                            <div class="flex items-center mt-1">
+                                <span id="profileGender" class="px-2 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-800"></span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span id="profileAge" class="text-gray-600"></span>
+                                <span class="mx-2 text-gray-400">•</span>
+                                <span id="profileNationality" class="text-gray-600"></span>
+                            </div>
+                            <p id="profileJob" class="mt-2 text-indigo-600 font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h4 class="font-semibold text-gray-800 mb-3 border-b pb-2">Informations personnelles</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24 flex-shrink-0"><i class="fas fa-birthday-cake mr-2"></i> Naissance</span>
+                                <span id="profileBirthdate" class="text-gray-800"></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24 flex-shrink-0"><i class="fas fa-map-marker-alt mr-2"></i> Adresse</span>
+                                <span id="profileAddress" class="text-gray-800"></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24 flex-shrink-0"><i class="fas fa-flag mr-2"></i> Nationalité</span>
+                                <span id="profileNationalityFull" class="text-gray-800"></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h4 class="font-semibold text-gray-800 mb-3 border-b pb-2">Coordonnées</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24 flex-shrink-0"><i class="fas fa-envelope mr-2"></i> Email</span>
+                                <span id="profileEmail" class="text-gray-800"></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-gray-500 w-24 flex-shrink-0"><i class="fas fa-phone mr-2"></i> Téléphone</span>
+                                <span id="profilePhone" class="text-gray-800"></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <button id="copyAllBtn" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition flex items-center">
+                        <i class="fas fa-copy mr-2"></i> Copier toutes les informations
+                    </button>
+                    <button id="downloadJsonBtn" class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-lg hover:bg-indigo-200 transition flex items-center">
+                        <i class="fas fa-file-export mr-2"></i> Télécharger en .JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Inbox Section -->
+            <div id="inboxSection" class="hidden mt-8 bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
+                    <h4 class="font-semibold text-gray-800"><i class="fas fa-inbox mr-2"></i> Boîte de réception</h4>
+                    <button id="refreshInbox" class="text-indigo-600 hover:text-indigo-800">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div id="inboxMessages" class="divide-y divide-gray-200 max-h-60 overflow-y-auto">
+                    <!-- Messages will appear here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex space-x-4 mb-4 md:mb-0">
+                    <button id="shareBtn" class="flex items-center text-white hover:text-indigo-300">
+                        <i class="fas fa-share-alt mr-2"></i> Partager
+                    </button>
+                    <button id="copyLinkBtn" class="flex items-center text-white hover:text-indigo-300">
+                        <i class="fas fa-link mr-2"></i> Copier le lien
+                    </button>
+                </div>
+                <div class="text-sm text-gray-400">
+                     ⚠️ Ce site est à but éducatif uniquement.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const authSection = document.getElementById('authSection');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const showLogin = document.getElementById('showLogin');
+        const showRegister = document.getElementById('showRegister');
+        const verificationSection = document.getElementById('verificationSection');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const resendCode = document.getElementById('resendCode');
+        const profileSection = document.getElementById('profileSection');
+        const generateBtn = document.getElementById('generateBtn');
+        const profileDisplay = document.getElementById('profileDisplay');
+        const countdownTimer = document.getElementById('countdownTimer');
+        const copyAllBtn = document.getElementById('copyAllBtn');
+        const downloadJsonBtn = document.getElementById('downloadJsonBtn');
+        const inboxSection = document.getElementById('inboxSection');
+        const inboxMessages = document.getElementById('inboxMessages');
+        const refreshInbox = document.getElementById('refreshInbox');
+        const shareBtn = document.getElementById('shareBtn');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        
+        // Profile elements
+        const profileAvatar = document.getElementById('profileAvatar');
+        const profileFirstName = document.getElementById('profileFirstName');
+        const profileLastName = document.getElementById('profileLastName');
+        const profileGender = document.getElementById('profileGender');
+        const profileAge = document.getElementById('profileAge');
+        const profileNationality = document.getElementById('profileNationality');
+        const profileJob = document.getElementById('profileJob');
+        const profileBirthdate = document.getElementById('profileBirthdate');
+        const profileAddress = document.getElementById('profileAddress');
+        const profileNationalityFull = document.getElementById('profileNationalityFull');
+        const profileEmail = document.getElementById('profileEmail');
+        const profilePhone = document.getElementById('profilePhone');
+
+        // Data
+        const countries = [
+            {name: "Afghanistan", code: "AF"}, {name: "Albanie", code: "AL"}, {name: "Algérie", code: "DZ"}, 
+            {name: "Andorre", code: "AD"}, {name: "Angola", code: "AO"}, {name: "Antigua-et-Barbuda", code: "AG"}, 
+            {name: "Argentine", code: "AR"}, {name: "Arménie", code: "AM"}, {name: "Australie", code: "AU"}, 
+            {name: "Autriche", code: "AT"}, {name: "Azerbaïdjan", code: "AZ"}, {name: "Bahamas", code: "BS"}, 
+            {name: "Bahreïn", code: "BH"}, {name: "Bangladesh", code: "BD"}, {name: "Barbade", code: "BB"}, 
+            {name: "Biélorussie", code: "BY"}, {name: "Belgique", code: "BE"}, {name: "Belize", code: "BZ"}, 
+            {name: "Bénin", code: "BJ"}, {name: "Bhoutan", code: "BT"}, {name: "Bolivie", code: "BO"}, 
+            {name: "Bosnie-Herzégovine", code: "BA"}, {name: "Botswana", code: "BW"}, {name: "Brésil", code: "BR"}, 
+            {name: "Brunei", code: "BN"}, {name: "Bulgarie", code: "BG"}, {name: "Burkina Faso", code: "BF"}, 
+            {name: "Burundi", code: "BI"}, {name: "Cambodge", code: "KH"}, {name: "Cameroun", code: "CM"}, 
+            {name: "Canada", code: "CA"}, {name: "Cap-Vert", code: "CV"}, {name: "République centrafricaine", code: "CF"}, 
+            {name: "Tchad", code: "TD"}, {name: "Chili", code: "CL"}, {name: "Chine", code: "CN"}, 
+            {name: "Colombie", code: "CO"}, {name: "Comores", code: "KM"}, {name: "Congo", code: "CG"}, 
+            {name: "Costa Rica", code: "CR"}, {name: "Croatie", code: "HR"}, {name: "Cuba", code: "CU"}, 
+            {name: "Chypre", code: "CY"}, {name: "République tchèque", code: "CZ"}, {name: "Danemark", code: "DK"}, 
+            {name: "Djibouti", code: "DJ"}, {name: "Dominique", code: "DM"}, {name: "République dominicaine", code: "DO"}, 
+            {name: "Équateur", code: "EC"}, {name: "Égypte", code: "EG"}, {name: "Salvador", code: "SV"}, 
+            {name: "Guinée équatoriale", code: "GQ"}, {name: "Érythrée", code: "ER"}, {name: "Estonie", code: "EE"}, 
+            {name: "Eswatini", code: "SZ"}, {name: "Éthiopie", code: "ET"}, {name: "Fidji", code: "FJ"}, 
+            {name: "Finlande", code: "FI"}, {name: "France", code: "FR"}, {name: "Gabon", code: "GA"}, 
+            {name: "Gambie", code: "GM"}, {name: "Géorgie", code: "GE"}, {name: "Allemagne", code: "DE"}, 
+            {name: "Ghana", code: "GH"}, {name: "Grèce", code: "GR"}, {name: "Grenade", code: "GD"}, 
+            {name: "Guatemala", code: "GT"}, {name: "Guinée", code: "GN"}, {name: "Guinée-Bissau", code: "GW"}, 
+            {name: "Guyana", code: "GY"}, {name: "Haïti", code: "HT"}, {name: "Honduras", code: "HN"}, 
+            {name: "Hongrie", code: "HU"}, {name: "Islande", code: "IS"}, {name: "Inde", code: "IN"}, 
+            {name: "Indonésie", code: "ID"}, {name: "Iran", code: "IR"}, {name: "Irak", code: "IQ"}, 
+            {name: "Irlande", code: "IE"}, {name: "Israël", code: "IL"}, {name: "Italie", code: "IT"}, 
+            {name: "Côte d'Ivoire", code: "CI"}, {name: "Jamaïque", code: "JM"}, {name: "Japon", code: "JP"}, 
+            {name: "Jordanie", code: "JO"}, {name: "Kazakhstan", code: "KZ"}, {name: "Kenya", code: "KE"}, 
+            {name: "Kiribati", code: "KI"}, {name: "Corée du Nord", code: "KP"}, {name: "Corée du Sud", code: "KR"}, 
+            {name: "Koweït", code: "KW"}, {name: "Kirghizistan", code: "KG"}, {name: "Laos", code: "LA"}, 
+            {name: "Lettonie
